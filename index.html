@@ -1309,6 +1309,22 @@ $("share").addEventListener("click", async () => {
     }
   }
 });
+document.addEventListener("keydown", e => {
+  if($("quiz").classList.contains("hidden")) return;
+  if(e.target.tagName === "INPUT" && e.target.type === "text") return;
+  if(e.key >= "1" && e.key <= "5"){
+    const val = Number(e.key);
+    const radios = $("choices").querySelectorAll('input[type="radio"]');
+    const target = radios[val - 1];
+    if(target){
+      target.checked = true;
+      target.dispatchEvent(new Event("change", {bubbles:true}));
+    }
+  }else if(e.key === "Enter" && !$("next").disabled){
+    e.preventDefault();
+    $("next").click();
+  }
+});
 </script>
 </body>
 </html>
