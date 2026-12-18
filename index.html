@@ -1309,7 +1309,7 @@ $("share").addEventListener("click", async () => {
     }
   }
 });
-document.addEventListener("keydown", e => {
+  document.addEventListener("keydown", e => {
   if($("quiz").classList.contains("hidden")) return;
   if(e.target.tagName === "INPUT" && e.target.type === "text") return;
   if(e.key >= "1" && e.key <= "5"){
